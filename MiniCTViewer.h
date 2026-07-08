@@ -5,6 +5,8 @@
 #include <QGraphicsScene>
 #include <QVector>
 #include <QString>
+#include <QImage>
+#include <QTimer>
 class MiniCTViewer : public QMainWindow
 {
     Q_OBJECT
@@ -18,9 +20,11 @@ private:
         
     QGraphicsScene* scene;
     QVector<QString> imageFiles;
+    QImage originalImage;
     int currentSlice;
-
+    QTimer* adjustmentTimer;
     void loadImages(const QString& folderPath);
     void displayImage();
+    void applyImageAdjustments();
 };
 

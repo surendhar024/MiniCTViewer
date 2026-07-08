@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>761</width>
+    <width>735</width>
     <height>577</height>
    </rect>
   </property>
@@ -55,7 +55,7 @@
        <height>321</height>
       </rect>
      </property>
-     <widget class="QGraphicsView" name="graphicsView">
+     <widget class="DisplayGraphicsView" name="graphicsView">
       <property name="geometry">
        <rect>
         <x>20</x>
@@ -72,14 +72,14 @@
        <x>30</x>
        <y>390</y>
        <width>671</width>
-       <height>80</height>
+       <height>111</height>
       </rect>
      </property>
      <widget class="QPushButton" name="btnNext">
       <property name="geometry">
        <rect>
-        <x>540</x>
-        <y>30</y>
+        <x>470</x>
+        <y>10</y>
         <width>80</width>
         <height>24</height>
        </rect>
@@ -92,7 +92,7 @@
       <property name="geometry">
        <rect>
         <x>20</x>
-        <y>30</y>
+        <y>10</y>
         <width>80</width>
         <height>24</height>
        </rect>
@@ -104,8 +104,8 @@
      <widget class="QSlider" name="horizontalSlider">
       <property name="geometry">
        <rect>
-        <x>230</x>
-        <y>30</y>
+        <x>220</x>
+        <y>0</y>
         <width>211</width>
         <height>31</height>
        </rect>
@@ -117,7 +117,7 @@
      <widget class="QLabel" name="label_Slice">
       <property name="geometry">
        <rect>
-        <x>230</x>
+        <x>140</x>
         <y>10</y>
         <width>81</width>
         <height>16</height>
@@ -125,6 +125,58 @@
       </property>
       <property name="text">
        <string>Slice : 0 / 0</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_Brightness">
+      <property name="geometry">
+       <rect>
+        <x>140</x>
+        <y>50</y>
+        <width>71</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Brightness : </string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_Contrast">
+      <property name="geometry">
+       <rect>
+        <x>140</x>
+        <y>90</y>
+        <width>71</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Contrast : </string>
+      </property>
+     </widget>
+     <widget class="QSlider" name="horizontalSlider_2">
+      <property name="geometry">
+       <rect>
+        <x>220</x>
+        <y>40</y>
+        <width>211</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Orientation::Horizontal</enum>
+      </property>
+     </widget>
+     <widget class="QSlider" name="horizontalSlider_3">
+      <property name="geometry">
+       <rect>
+        <x>220</x>
+        <y>80</y>
+        <width>211</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Orientation::Horizontal</enum>
       </property>
      </widget>
     </widget>
@@ -135,7 +187,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>761</width>
+     <width>735</width>
      <height>21</height>
     </rect>
    </property>
@@ -151,6 +203,13 @@
   <widget class="QStatusBar" name="statusBar"/>
  </widget>
  <layoutdefault spacing="6" margin="11"/>
+ <customwidgets>
+  <customwidget>
+   <class>DisplayGraphicsView</class>
+   <extends>QGraphicsView</extends>
+   <header location="global">displaygraphicsview.h</header>
+  </customwidget>
+ </customwidgets>
  <resources>
   <include location="MiniCTViewer.qrc"/>
  </resources>
