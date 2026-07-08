@@ -7,6 +7,7 @@
 #include <QString>
 #include <QImage>
 #include <QTimer>
+#include <QGraphicsPixmapItem>
 class MiniCTViewer : public QMainWindow
 {
     Q_OBJECT
@@ -26,5 +27,6 @@ private:
     void loadImages(const QString& folderPath);
     void displayImage();
     void applyImageAdjustments();
+    QGraphicsPixmapItem* imageItem = nullptr;
 };
 

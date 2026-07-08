@@ -80,6 +80,13 @@ MiniCTViewer::MiniCTViewer(QWidget *parent)
         {
             applyImageAdjustments();
         });
+
+    connect(ui.btnMeasureLine, &QPushButton::toggled,
+        this,
+        [this](bool checked)
+        {
+            ui.graphicsView->setMeasurementMode(checked);
+        });
 }
 
 MiniCTViewer::~MiniCTViewer()
@@ -117,16 +124,24 @@ void MiniCTViewer::displayImage()
 {
     if (imageFiles.isEmpty())
         return;
-
-    scene->clear();
-
+    ui.graphicsView->clearMeasurements();
     originalImage.load(imageFiles[currentSlice]);
 
     QPixmap pixmap = QPixmap::fromImage(originalImage);
 
-    scene->addPixmap(pixmap);
+    if (imageItem == nullptr)
+    {
+        imageItem = scene->addPixmap(pixmap);
+        imageItem->setZValue(-1);
+    }
+    else
+    {
+        imageItem->setPixmap(pixmap);
+    }
 
-    ui.graphicsView->fitInView(scene->itemsBoundingRect(), Qt::KeepAspectRatio);
+    ui.graphicsView->fitInView(
+        imageItem,
+        Qt::KeepAspectRatio);
 
     ui.label_Slice->setText(
         QString("%1 / %2")
@@ -181,6 +196,9 @@ void MiniCTViewer::applyImageAdjustments()
         }
     }
 
-    scene->clear();
-    scene->addPixmap(QPixmap::fromImage(adjustedImage));
+    if (imageItem != nullptr)
+    {
+        imageItem->setPixmap(
+            QPixmap::fromImage(adjustedImage));
+    }
 }
