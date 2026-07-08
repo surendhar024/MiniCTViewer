@@ -25,7 +25,7 @@ private:
     int currentSlice;
     QTimer* adjustmentTimer;
     void loadImages(const QString& folderPath);
-    void displayImage();
+    void displayImage(bool fitView = false);
     void applyImageAdjustments();
     QGraphicsPixmapItem* imageItem = nullptr;
 };

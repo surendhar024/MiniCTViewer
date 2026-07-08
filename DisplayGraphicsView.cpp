@@ -53,6 +53,15 @@ void DisplayGraphicsView::mousePressEvent(QMouseEvent* event)
     {
         startPoint = mapToScene(event->pos());
 
+        QGraphicsItem* item = scene()->itemAt(
+            startPoint,
+            transform());
+
+        if (item == nullptr)
+        {
+            return;
+        }
+
         QPen pen(Qt::red, 2);
         pen.setCosmetic(true);
 
@@ -94,6 +103,15 @@ void DisplayGraphicsView::mouseReleaseEvent(QMouseEvent* event)
 
         double distance =
             QLineF(startPoint, endPoint).length();
+
+        if (distance < 2.0)
+        {
+            scene()->removeItem(measurementLine);
+            delete measurementLine;
+            measurementLine = nullptr;
+
+            return;
+        }
 
         QString distanceText =
             QString::number(distance, 'f', 1) + " px";

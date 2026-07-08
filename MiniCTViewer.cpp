@@ -116,11 +116,11 @@ void MiniCTViewer::loadImages(const QString& folderPath)
         ui.horizontalSlider->setMaximum(imageFiles.size() - 1);
         ui.horizontalSlider->setValue(0);
 
-        displayImage();
+        displayImage(true);
     }
 }
 
-void MiniCTViewer::displayImage()
+void MiniCTViewer::displayImage(bool fitView)
 {
     if (imageFiles.isEmpty())
         return;
@@ -133,15 +133,22 @@ void MiniCTViewer::displayImage()
     {
         imageItem = scene->addPixmap(pixmap);
         imageItem->setZValue(-1);
+
     }
     else
     {
         imageItem->setPixmap(pixmap);
     }
+    applyImageAdjustments();
 
-    ui.graphicsView->fitInView(
-        imageItem,
-        Qt::KeepAspectRatio);
+    if (fitView)
+    {
+        ui.graphicsView->resetTransform();
+
+        ui.graphicsView->fitInView(
+            imageItem,
+            Qt::KeepAspectRatio);
+    }
 
     ui.label_Slice->setText(
         QString("%1 / %2")
